@@ -121,7 +121,7 @@
     <value>17, 17</value>
   </metadata>
   <metadata name="toolTipOpen_KDS.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>199, 14</value>
+    <value>152, 15</value>
   </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="buttonOpen_KDS.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
@@ -155,7 +155,7 @@
   <data name="buttonHelp_KDS.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        EAAACxABrSO9dQAAA65JREFUWEftlu1vU1Ucx3kDvpd/AvWVUcIb/gBCIpGBUpbBHGObYsbGmq2llD6t
+        DAAACwwBP0AiyAAAA65JREFUWEftlu1vU1Ucx3kDvpd/AvWVUcIb/gBCIpGBUpbBHGObYsbGmq2llD6t
         w1mRrbh2Ld1Yt3YPGB/REJNRNiOIIeOFAR0bZsHYMUNLuaz33t57zz33Z85tdlPP6W1aiYkmfJJPcnO/
         5/y+Jye3yzZtes7/iUm3tG2yT7FP+9XUzBm8eMmv8kTyTN6RjKyh9z0zCa+yfcqnXpvp1eCSHypK1sz4
         1BuTvcpOek7NRKOwOeFCw5MerE37AGqR7Em6UIjMoOdWxbj96daES56f8mjwLCZPy3MxN/ciPb8i0VbY
@@ -175,7 +175,7 @@
 </value>
   </data>
   <metadata name="toolTipHelp_KDS.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>1071, 12</value>
+    <value>851, 8</value>
   </metadata>
   <data name="buttonChart_KDS.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -193,7 +193,7 @@
 </value>
   </data>
   <metadata name="toolTipChart_KDS.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>878, 13</value>
+    <value>697, 10</value>
   </metadata>
   <data name="buttonStat_KDS.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -238,7 +238,7 @@
 </value>
   </data>
   <metadata name="toolTipStat_KDS.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>697, 13</value>
+    <value>580, 7</value>
   </metadata>
   <data name="buttonSearch_KDS.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -382,7 +382,7 @@
 </value>
   </data>
   <metadata name="toolTipSearch_KDS.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>583, 16</value>
+    <value>433, 8</value>
   </metadata>
   <data name="buttonSave_KDS.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -431,7 +431,7 @@
         XTesb3QPLh88M+QwdP6m681Lt7xuXbu94vbgcOjwnZHokdE77DtTd1PuvriXeW/h/sYH6AdFD6UeVjxS
         fNTws+7PbaOWo6fHXMf6Hwc/vj/OGn/2S8Yv7ycKnpCfVEyqTDZPmU2dmnafvvF05dOJZ+nPFmYKf5X+
         tfa5zvMffnP8rX82YnbiBf/Fp99LXsq/PPRq2aueuYC5R69TXy/MF72Rf3P4LeNt37vwd5MLWe+x7ys/
-        6H7o/ujz8cGn1E+f/gUDmPP8usTo0wAAAAlwSFlzAAALDwAACw8BkvkDpQAABGtJREFUWEfFlktTm1UY
+        6H7o/ujz8cGn1E+f/gUDmPP8usTo0wAAAAlwSFlzAAALDAAACwwBP0AiyAAABGtJREFUWEfFlktTm1UY
         x98Z934EN23uCbkQCCEkISEkBjA0JQRygeLay2dw50b9ALJzo+t2xi9gU62jNhAKlKorB/PmQoLaVTLz
         d57znvNeOBntMKVd/Oa5nv/zJ1wGBYDyJpEarxs9qe28v59eyiK1lAXFSn0P2dwqy799+PBa/PH3PwiH
         I7omxdJmpZpfec8jGaCFzz7/Ah98+DFDGKD8xWh0bUqlsq5J+sKEZCCVXkaltscOV3kkA9X6Pfx2eYnf
@@ -454,7 +454,7 @@
 </value>
   </data>
   <metadata name="toolTipSave_KDS.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>395, 17</value>
+    <value>290, 10</value>
   </metadata>
   <metadata name="ColumnAuthor_KDS.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
@@ -474,7 +474,13 @@
   <metadata name="ColumnCopies_KDS.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
+  <metadata name="openFileDialogOpen_KDS.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>1135, 10</value>
+  </metadata>
+  <metadata name="saveFileDialog_KDS.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 53</value>
+  </metadata>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>43</value>
+    <value>64</value>
   </metadata>
 </root>

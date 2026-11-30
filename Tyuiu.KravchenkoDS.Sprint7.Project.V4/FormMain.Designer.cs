@@ -63,6 +63,9 @@
             toolTipChart_KDS = new ToolTip(components);
             toolTipHelp_KDS = new ToolTip(components);
             groupBoxControl_KDS = new GroupBox();
+            buttonDelete_KDS = new Button();
+            buttonEdit_KDS = new Button();
+            buttonAdd_KDS = new Button();
             buttonReset_KDS = new Button();
             buttonFilterYear_KDS = new Button();
             numericUpDownTo_KDS = new NumericUpDown();
@@ -77,22 +80,21 @@
             labelSearch_KDS = new Label();
             splitContainerMain_KDS = new SplitContainer();
             dataGridViewBooks_KDS = new DataGridView();
-            groupBoxStat_KDS = new GroupBox();
-            labelMax_KDS = new Label();
-            labelMin_KDS = new Label();
-            labelAvg_KDS = new Label();
-            labelSum_KDS = new Label();
-            labelCount_KDS = new Label();
-            chartBooks_KDS = new System.Windows.Forms.DataVisualization.Charting.Chart();
             ColumnAuthor_KDS = new DataGridViewTextBoxColumn();
             ColumnTitle_KDS = new DataGridViewTextBoxColumn();
             ColumnYear_KDS = new DataGridViewTextBoxColumn();
             ColumnPrice_KDS = new DataGridViewTextBoxColumn();
             ColumnIsNew_KDS = new DataGridViewCheckBoxColumn();
             ColumnCopies_KDS = new DataGridViewTextBoxColumn();
-            buttonAdd_KDS = new Button();
-            buttonEdit_KDS = new Button();
-            buttonDelete_KDS = new Button();
+            chartBooks_KDS = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            groupBoxStat_KDS = new GroupBox();
+            labelMax_KDS = new Label();
+            labelMin_KDS = new Label();
+            labelAvg_KDS = new Label();
+            labelSum_KDS = new Label();
+            labelCount_KDS = new Label();
+            openFileDialogOpen_KDS = new OpenFileDialog();
+            saveFileDialog_KDS = new SaveFileDialog();
             menuStripItem_KDS.SuspendLayout();
             panelTools_KDS.SuspendLayout();
             groupBoxControl_KDS.SuspendLayout();
@@ -103,8 +105,8 @@
             splitContainerMain_KDS.Panel2.SuspendLayout();
             splitContainerMain_KDS.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_KDS).BeginInit();
-            groupBoxStat_KDS.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)chartBooks_KDS).BeginInit();
+            groupBoxStat_KDS.SuspendLayout();
             SuspendLayout();
             // 
             // menuStripItem_KDS
@@ -213,6 +215,7 @@
             buttonOpen_KDS.TabIndex = 0;
             toolTipOpen_KDS.SetToolTip(buttonOpen_KDS, "Открыть файл Book.csv");
             buttonOpen_KDS.UseVisualStyleBackColor = true;
+            buttonOpen_KDS.Click += buttonOpen_KDS_Click;
             // 
             // panelTools_KDS
             // 
@@ -263,6 +266,7 @@
             buttonStat_KDS.TabIndex = 3;
             toolTipStat_KDS.SetToolTip(buttonStat_KDS, "Статистика по ценам и экземплярам");
             buttonStat_KDS.UseVisualStyleBackColor = true;
+           
             // 
             // buttonSearch_KDS
             // 
@@ -286,6 +290,7 @@
             buttonSave_KDS.TabIndex = 1;
             toolTipSave_KDS.SetToolTip(buttonSave_KDS, "Сохранить данные в файл");
             buttonSave_KDS.UseVisualStyleBackColor = true;
+            buttonSave_KDS.Click += buttonSave_KDS_Click;
             // 
             // groupBoxControl_KDS
             // 
@@ -311,6 +316,33 @@
             groupBoxControl_KDS.TabIndex = 2;
             groupBoxControl_KDS.TabStop = false;
             groupBoxControl_KDS.Text = "Управление данными";
+            // 
+            // buttonDelete_KDS
+            // 
+            buttonDelete_KDS.Location = new Point(1134, 23);
+            buttonDelete_KDS.Name = "buttonDelete_KDS";
+            buttonDelete_KDS.Size = new Size(100, 63);
+            buttonDelete_KDS.TabIndex = 13;
+            buttonDelete_KDS.Text = "Удалить";
+            buttonDelete_KDS.UseVisualStyleBackColor = true;
+            // 
+            // buttonEdit_KDS
+            // 
+            buttonEdit_KDS.Location = new Point(1011, 23);
+            buttonEdit_KDS.Name = "buttonEdit_KDS";
+            buttonEdit_KDS.Size = new Size(100, 63);
+            buttonEdit_KDS.TabIndex = 12;
+            buttonEdit_KDS.Text = "Изменить";
+            buttonEdit_KDS.UseVisualStyleBackColor = true;
+            // 
+            // buttonAdd_KDS
+            // 
+            buttonAdd_KDS.Location = new Point(892, 23);
+            buttonAdd_KDS.Name = "buttonAdd_KDS";
+            buttonAdd_KDS.Size = new Size(100, 63);
+            buttonAdd_KDS.TabIndex = 11;
+            buttonAdd_KDS.Text = "Добавить";
+            buttonAdd_KDS.UseVisualStyleBackColor = true;
             // 
             // buttonReset_KDS
             // 
@@ -465,6 +497,71 @@
             dataGridViewBooks_KDS.Size = new Size(717, 367);
             dataGridViewBooks_KDS.TabIndex = 0;
             // 
+            // ColumnAuthor_KDS
+            // 
+            ColumnAuthor_KDS.HeaderText = "Автор";
+            ColumnAuthor_KDS.MinimumWidth = 6;
+            ColumnAuthor_KDS.Name = "ColumnAuthor_KDS";
+            ColumnAuthor_KDS.ReadOnly = true;
+            // 
+            // ColumnTitle_KDS
+            // 
+            ColumnTitle_KDS.HeaderText = "Название";
+            ColumnTitle_KDS.MinimumWidth = 6;
+            ColumnTitle_KDS.Name = "ColumnTitle_KDS";
+            ColumnTitle_KDS.ReadOnly = true;
+            // 
+            // ColumnYear_KDS
+            // 
+            ColumnYear_KDS.HeaderText = "Год";
+            ColumnYear_KDS.MinimumWidth = 6;
+            ColumnYear_KDS.Name = "ColumnYear_KDS";
+            ColumnYear_KDS.ReadOnly = true;
+            // 
+            // ColumnPrice_KDS
+            // 
+            ColumnPrice_KDS.HeaderText = "Цена";
+            ColumnPrice_KDS.MinimumWidth = 6;
+            ColumnPrice_KDS.Name = "ColumnPrice_KDS";
+            ColumnPrice_KDS.ReadOnly = true;
+            // 
+            // ColumnIsNew_KDS
+            // 
+            ColumnIsNew_KDS.HeaderText = "Новое издание";
+            ColumnIsNew_KDS.MinimumWidth = 6;
+            ColumnIsNew_KDS.Name = "ColumnIsNew_KDS";
+            ColumnIsNew_KDS.ReadOnly = true;
+            // 
+            // ColumnCopies_KDS
+            // 
+            ColumnCopies_KDS.HeaderText = "Количество";
+            ColumnCopies_KDS.MinimumWidth = 6;
+            ColumnCopies_KDS.Name = "ColumnCopies_KDS";
+            ColumnCopies_KDS.ReadOnly = true;
+            // 
+            // chartBooks_KDS
+            // 
+            chartArea1.AxisX.Title = "Год издания";
+            chartArea1.AxisY.Title = "Кол-во книг";
+            chartArea1.Name = "ChartArea1";
+            chartBooks_KDS.ChartAreas.Add(chartArea1);
+            chartBooks_KDS.Dock = DockStyle.Fill;
+            legend1.Docking = System.Windows.Forms.DataVisualization.Charting.Docking.Bottom;
+            legend1.Name = "Legend1";
+            chartBooks_KDS.Legends.Add(legend1);
+            chartBooks_KDS.Location = new Point(0, 0);
+            chartBooks_KDS.Name = "chartBooks_KDS";
+            series1.ChartArea = "ChartArea1";
+            series1.Legend = "Legend1";
+            series1.Name = "Количество книг";
+            chartBooks_KDS.Series.Add(series1);
+            chartBooks_KDS.Size = new Size(525, 193);
+            chartBooks_KDS.TabIndex = 1;
+            chartBooks_KDS.Text = "chart1";
+            title1.Name = "Title1";
+            title1.Text = "Количество книг по годам";
+            chartBooks_KDS.Titles.Add(title1);
+            // 
             // groupBoxStat_KDS
             // 
             groupBoxStat_KDS.Controls.Add(labelMax_KDS);
@@ -525,97 +622,15 @@
             labelCount_KDS.TabIndex = 0;
             labelCount_KDS.Text = "Количество книг: 0";
             // 
-            // chartBooks_KDS
+            // openFileDialogOpen_KDS
             // 
-            chartArea1.AxisX.Title = "Год издания";
-            chartArea1.AxisY.Title = "Кол-во книг";
-            chartArea1.Name = "ChartArea1";
-            chartBooks_KDS.ChartAreas.Add(chartArea1);
-            chartBooks_KDS.Dock = DockStyle.Fill;
-            legend1.Docking = System.Windows.Forms.DataVisualization.Charting.Docking.Bottom;
-            legend1.Name = "Legend1";
-            chartBooks_KDS.Legends.Add(legend1);
-            chartBooks_KDS.Location = new Point(0, 0);
-            chartBooks_KDS.Name = "chartBooks_KDS";
-            series1.ChartArea = "ChartArea1";
-            series1.Legend = "Legend1";
-            series1.Name = "Количество книг";
-            chartBooks_KDS.Series.Add(series1);
-            chartBooks_KDS.Size = new Size(525, 193);
-            chartBooks_KDS.TabIndex = 1;
-            chartBooks_KDS.Text = "chart1";
-            title1.Name = "Title1";
-            title1.Text = "Количество книг по годам";
-            chartBooks_KDS.Titles.Add(title1);
+            openFileDialogOpen_KDS.FileName = "openFileDialog1";
+            openFileDialogOpen_KDS.Filter = "CSV файлы (*.csv)|*.csv| Все файлы (*.*)|*.*";
             // 
-            // ColumnAuthor_KDS
+            // saveFileDialog_KDS
             // 
-            ColumnAuthor_KDS.HeaderText = "Автор";
-            ColumnAuthor_KDS.MinimumWidth = 6;
-            ColumnAuthor_KDS.Name = "ColumnAuthor_KDS";
-            ColumnAuthor_KDS.ReadOnly = true;
-            // 
-            // ColumnTitle_KDS
-            // 
-            ColumnTitle_KDS.HeaderText = "Название";
-            ColumnTitle_KDS.MinimumWidth = 6;
-            ColumnTitle_KDS.Name = "ColumnTitle_KDS";
-            ColumnTitle_KDS.ReadOnly = true;
-            // 
-            // ColumnYear_KDS
-            // 
-            ColumnYear_KDS.HeaderText = "Год";
-            ColumnYear_KDS.MinimumWidth = 6;
-            ColumnYear_KDS.Name = "ColumnYear_KDS";
-            ColumnYear_KDS.ReadOnly = true;
-            // 
-            // ColumnPrice_KDS
-            // 
-            ColumnPrice_KDS.HeaderText = "Цена";
-            ColumnPrice_KDS.MinimumWidth = 6;
-            ColumnPrice_KDS.Name = "ColumnPrice_KDS";
-            ColumnPrice_KDS.ReadOnly = true;
-            // 
-            // ColumnIsNew_KDS
-            // 
-            ColumnIsNew_KDS.HeaderText = "Новое издание";
-            ColumnIsNew_KDS.MinimumWidth = 6;
-            ColumnIsNew_KDS.Name = "ColumnIsNew_KDS";
-            ColumnIsNew_KDS.ReadOnly = true;
-            // 
-            // ColumnCopies_KDS
-            // 
-            ColumnCopies_KDS.HeaderText = "Количество";
-            ColumnCopies_KDS.MinimumWidth = 6;
-            ColumnCopies_KDS.Name = "ColumnCopies_KDS";
-            ColumnCopies_KDS.ReadOnly = true;
-            // 
-            // buttonAdd_KDS
-            // 
-            buttonAdd_KDS.Location = new Point(892, 23);
-            buttonAdd_KDS.Name = "buttonAdd_KDS";
-            buttonAdd_KDS.Size = new Size(100, 63);
-            buttonAdd_KDS.TabIndex = 11;
-            buttonAdd_KDS.Text = "Добавить";
-            buttonAdd_KDS.UseVisualStyleBackColor = true;
-            // 
-            // buttonEdit_KDS
-            // 
-            buttonEdit_KDS.Location = new Point(1011, 23);
-            buttonEdit_KDS.Name = "buttonEdit_KDS";
-            buttonEdit_KDS.Size = new Size(100, 63);
-            buttonEdit_KDS.TabIndex = 12;
-            buttonEdit_KDS.Text = "Изменить";
-            buttonEdit_KDS.UseVisualStyleBackColor = true;
-            // 
-            // buttonDelete_KDS
-            // 
-            buttonDelete_KDS.Location = new Point(1134, 23);
-            buttonDelete_KDS.Name = "buttonDelete_KDS";
-            buttonDelete_KDS.Size = new Size(100, 63);
-            buttonDelete_KDS.TabIndex = 13;
-            buttonDelete_KDS.Text = "Удалить";
-            buttonDelete_KDS.UseVisualStyleBackColor = true;
+            saveFileDialog_KDS.DefaultExt = "csv";
+            saveFileDialog_KDS.Filter = "CSV файлы (*.csv)|*.csv| Все файлы (*.*)|*.*";
             // 
             // FormMain
             // 
@@ -642,9 +657,9 @@
             ((System.ComponentModel.ISupportInitialize)splitContainerMain_KDS).EndInit();
             splitContainerMain_KDS.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewBooks_KDS).EndInit();
+            ((System.ComponentModel.ISupportInitialize)chartBooks_KDS).EndInit();
             groupBoxStat_KDS.ResumeLayout(false);
             groupBoxStat_KDS.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)chartBooks_KDS).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -710,5 +725,7 @@
         private Button buttonEdit_KDS;
         private Button buttonAdd_KDS;
         private Button buttonDelete_KDS;
+        private OpenFileDialog openFileDialogOpen_KDS;
+        private SaveFileDialog saveFileDialog_KDS;
     }
 }
