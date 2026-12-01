@@ -266,7 +266,6 @@
             buttonStat_KDS.TabIndex = 3;
             toolTipStat_KDS.SetToolTip(buttonStat_KDS, "Статистика по ценам и экземплярам");
             buttonStat_KDS.UseVisualStyleBackColor = true;
-           
             // 
             // buttonSearch_KDS
             // 
@@ -278,6 +277,7 @@
             buttonSearch_KDS.TabIndex = 2;
             toolTipSearch_KDS.SetToolTip(buttonSearch_KDS, "Поиск по автору и названию");
             buttonSearch_KDS.UseVisualStyleBackColor = true;
+            buttonSearch_KDS.Click += buttonSearch_KDS_Click;
             // 
             // buttonSave_KDS
             // 
@@ -354,6 +354,7 @@
             buttonReset_KDS.TabIndex = 10;
             buttonReset_KDS.Text = "Сброс";
             buttonReset_KDS.UseVisualStyleBackColor = false;
+            buttonReset_KDS.Click += buttonReset_KDS_Click;
             // 
             // buttonFilterYear_KDS
             // 
@@ -365,6 +366,7 @@
             buttonFilterYear_KDS.TabIndex = 9;
             buttonFilterYear_KDS.Text = "Применить";
             buttonFilterYear_KDS.UseVisualStyleBackColor = false;
+            buttonFilterYear_KDS.Click += buttonFilterYear_KDS_Click;
             // 
             // numericUpDownTo_KDS
             // 

@@ -101,6 +101,81 @@ namespace Tyuiu.KravchenkoDS.Sprint7.Project.V4
 
 
         }
+
+        private void buttonSearch_KDS_Click(object sender, EventArgs e)
+        {
+            if (allBooks_KDS.Count == 0)
+            {
+                MessageBox.Show("Сначала откройте файл с данными.", "Поиск",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            string text = textBoxSearch_KDS.Text.Trim();
+
+            if (text == "")
+            {
+                ShowBooks_KDS(allBooks_KDS);
+                return;
+            }
+
+            List<Book> found = ds.Search(allBooks_KDS, text);
+            ShowBooks_KDS(found);
+
+            if (found.Count == 0)
+            {
+                MessageBox.Show("Ничего не найдено.", "Поиск",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void buttonFilterYear_KDS_Click(object sender, EventArgs e)
+        {
+            if (allBooks_KDS.Count == 0)
+            {
+                MessageBox.Show("Сначала откройте файл с данными.", "Фильтр",
+                                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            List<Book> result = allBooks_KDS;
+
+            int from = (int)numericUpDownFrom_KDS.Value;
+            int to = (int)numericUpDownTo_KDS.Value;
+
+            if (from > to)
+            {
+                MessageBox.Show("Год «от» не может быть больше года «до».", "Фильтр",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            result = ds.FilterByYear(result, from, to);
+
+            if (checkBoxNew_KDS.Checked)
+            {
+                result = ds.FilterNew(result);
+            }
+            switch (comboBoxSort_KDS.SelectedIndex)
+            {
+                case 0: result = ds.SortByAuthor(result); break;
+                case 1: result = ds.SortByYear(result); break;
+                case 2: result = ds.SortByPrice(result); break;
+            }
+
+            ShowBooks_KDS(result);
+        }
+
+        private void buttonReset_KDS_Click(object sender, EventArgs e)
+        {
+            textBoxSearch_KDS.Clear();
+            checkBoxNew_KDS.Checked = false;
+            numericUpDownFrom_KDS.Value = 1800;
+            numericUpDownTo_KDS.Value = 2026;
+            comboBoxSort_KDS.SelectedIndex = 0;
+
+            ShowBooks_KDS(allBooks_KDS);
+        }
     }
 
 }
+
