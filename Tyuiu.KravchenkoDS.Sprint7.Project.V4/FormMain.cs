@@ -77,14 +77,6 @@ namespace Tyuiu.KravchenkoDS.Sprint7.Project.V4
                                 MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-
-
-
-
-
-
-
-
         private void buttonSave_KDS_Click(object sender, EventArgs e)
         {
             saveFile_KDS();
@@ -111,7 +103,7 @@ namespace Tyuiu.KravchenkoDS.Sprint7.Project.V4
                 return;
             }
 
-            string text = textBoxSearch_KDS.Text.Trim();
+            string text = textBoxSearch_KDS.Text;
 
             if (text == "")
             {
