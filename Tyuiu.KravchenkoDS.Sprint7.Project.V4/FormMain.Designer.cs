@@ -35,20 +35,19 @@
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
             menuStripItem_KDS = new MenuStrip();
-            файлToolStripMenuItem = new ToolStripMenuItem();
-            открытьToolStripMenuItem = new ToolStripMenuItem();
-            сохранитьКакToolStripMenuItem = new ToolStripMenuItem();
+            menuFile_KDS = new ToolStripMenuItem();
+            menuOpen_KDS = new ToolStripMenuItem();
+            menuSaveAs_KDS = new ToolStripMenuItem();
             toolStripSeparator1 = new ToolStripSeparator();
             выходToolStripMenuItem = new ToolStripMenuItem();
-            данныеToolStripMenuItem = new ToolStripMenuItem();
-            строкаToolStripMenuItem = new ToolStripMenuItem();
-            сортировкаToolStripMenuItem = new ToolStripMenuItem();
-            фильтрToolStripMenuItem = new ToolStripMenuItem();
-            статистикаToolStripMenuItem = new ToolStripMenuItem();
-            графикToolStripMenuItem = new ToolStripMenuItem();
-            справкаToolStripMenuItem = new ToolStripMenuItem();
-            руководствоПользователяToolStripMenuItem = new ToolStripMenuItem();
-            оПрограммеToolStripMenuItem = new ToolStripMenuItem();
+            menuData_KDS = new ToolStripMenuItem();
+            menuSearch_KDS = new ToolStripMenuItem();
+            menuSort_KDS = new ToolStripMenuItem();
+            menuFilter_KDS = new ToolStripMenuItem();
+            menuStat_KDS = new ToolStripMenuItem();
+            menuChart_KDS = new ToolStripMenuItem();
+            menuHelp_KDS = new ToolStripMenuItem();
+            menuManual_KDS = new ToolStripMenuItem();
             toolTipOpen_KDS = new ToolTip(components);
             buttonOpen_KDS = new Button();
             panelTools_KDS = new Panel();
@@ -112,31 +111,33 @@
             // menuStripItem_KDS
             // 
             menuStripItem_KDS.ImageScalingSize = new Size(20, 20);
-            menuStripItem_KDS.Items.AddRange(new ToolStripItem[] { файлToolStripMenuItem, данныеToolStripMenuItem, справкаToolStripMenuItem });
+            menuStripItem_KDS.Items.AddRange(new ToolStripItem[] { menuFile_KDS, menuData_KDS, menuHelp_KDS });
             menuStripItem_KDS.Location = new Point(0, 0);
             menuStripItem_KDS.Name = "menuStripItem_KDS";
             menuStripItem_KDS.Size = new Size(1246, 28);
             menuStripItem_KDS.TabIndex = 0;
             menuStripItem_KDS.Text = "menuStrip_KDS";
             // 
-            // файлToolStripMenuItem
+            // menuFile_KDS
             // 
-            файлToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { открытьToolStripMenuItem, сохранитьКакToolStripMenuItem, toolStripSeparator1, выходToolStripMenuItem });
-            файлToolStripMenuItem.Name = "файлToolStripMenuItem";
-            файлToolStripMenuItem.Size = new Size(59, 24);
-            файлToolStripMenuItem.Text = "Файл";
+            menuFile_KDS.DropDownItems.AddRange(new ToolStripItem[] { menuOpen_KDS, menuSaveAs_KDS, toolStripSeparator1, выходToolStripMenuItem });
+            menuFile_KDS.Name = "menuFile_KDS";
+            menuFile_KDS.Size = new Size(59, 24);
+            menuFile_KDS.Text = "Файл";
             // 
-            // открытьToolStripMenuItem
+            // menuOpen_KDS
             // 
-            открытьToolStripMenuItem.Name = "открытьToolStripMenuItem";
-            открытьToolStripMenuItem.Size = new Size(192, 26);
-            открытьToolStripMenuItem.Text = "Открыть";
+            menuOpen_KDS.Name = "menuOpen_KDS";
+            menuOpen_KDS.Size = new Size(192, 26);
+            menuOpen_KDS.Text = "Открыть";
+            menuOpen_KDS.Click += buttonOpen_KDS_Click;
             // 
-            // сохранитьКакToolStripMenuItem
+            // menuSaveAs_KDS
             // 
-            сохранитьКакToolStripMenuItem.Name = "сохранитьКакToolStripMenuItem";
-            сохранитьКакToolStripMenuItem.Size = new Size(192, 26);
-            сохранитьКакToolStripMenuItem.Text = "Сохранить как";
+            menuSaveAs_KDS.Name = "menuSaveAs_KDS";
+            menuSaveAs_KDS.Size = new Size(192, 26);
+            menuSaveAs_KDS.Text = "Сохранить как";
+            menuSaveAs_KDS.Click += buttonSave_KDS_Click;
             // 
             // toolStripSeparator1
             // 
@@ -148,62 +149,63 @@
             выходToolStripMenuItem.Name = "выходToolStripMenuItem";
             выходToolStripMenuItem.Size = new Size(192, 26);
             выходToolStripMenuItem.Text = "Выход";
+            выходToolStripMenuItem.Click += menuExit_KDS_Click;
             // 
-            // данныеToolStripMenuItem
+            // menuData_KDS
             // 
-            данныеToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { строкаToolStripMenuItem, сортировкаToolStripMenuItem, фильтрToolStripMenuItem, статистикаToolStripMenuItem, графикToolStripMenuItem });
-            данныеToolStripMenuItem.Name = "данныеToolStripMenuItem";
-            данныеToolStripMenuItem.Size = new Size(78, 24);
-            данныеToolStripMenuItem.Text = "Данные";
+            menuData_KDS.DropDownItems.AddRange(new ToolStripItem[] { menuSearch_KDS, menuSort_KDS, menuFilter_KDS, menuStat_KDS, menuChart_KDS });
+            menuData_KDS.Name = "menuData_KDS";
+            menuData_KDS.Size = new Size(78, 24);
+            menuData_KDS.Text = "Данные";
             // 
-            // строкаToolStripMenuItem
+            // menuSearch_KDS
             // 
-            строкаToolStripMenuItem.Name = "строкаToolStripMenuItem";
-            строкаToolStripMenuItem.Size = new Size(175, 26);
-            строкаToolStripMenuItem.Text = "Поиск";
+            menuSearch_KDS.Name = "menuSearch_KDS";
+            menuSearch_KDS.Size = new Size(175, 26);
+            menuSearch_KDS.Text = "Поиск";
+            menuSearch_KDS.Click += buttonSearch_KDS_Click;
             // 
-            // сортировкаToolStripMenuItem
+            // menuSort_KDS
             // 
-            сортировкаToolStripMenuItem.Name = "сортировкаToolStripMenuItem";
-            сортировкаToolStripMenuItem.Size = new Size(175, 26);
-            сортировкаToolStripMenuItem.Text = "Сортировка";
+            menuSort_KDS.Name = "menuSort_KDS";
+            menuSort_KDS.Size = new Size(175, 26);
+            menuSort_KDS.Text = "Сортировка";
+            menuSort_KDS.Click += menuSort_KDS_Click;
             // 
-            // фильтрToolStripMenuItem
+            // menuFilter_KDS
             // 
-            фильтрToolStripMenuItem.Name = "фильтрToolStripMenuItem";
-            фильтрToolStripMenuItem.Size = new Size(175, 26);
-            фильтрToolStripMenuItem.Text = "Фильтр";
+            menuFilter_KDS.Name = "menuFilter_KDS";
+            menuFilter_KDS.Size = new Size(175, 26);
+            menuFilter_KDS.Text = "Фильтр";
+            menuFilter_KDS.Click += buttonFilterYear_KDS_Click;
             // 
-            // статистикаToolStripMenuItem
+            // menuStat_KDS
             // 
-            статистикаToolStripMenuItem.Name = "статистикаToolStripMenuItem";
-            статистикаToolStripMenuItem.Size = new Size(175, 26);
-            статистикаToolStripMenuItem.Text = "Статистика";
+            menuStat_KDS.Name = "menuStat_KDS";
+            menuStat_KDS.Size = new Size(175, 26);
+            menuStat_KDS.Text = "Статистика";
+            menuStat_KDS.Click += buttonStat_KDS_Click;
             // 
-            // графикToolStripMenuItem
+            // menuChart_KDS
             // 
-            графикToolStripMenuItem.Name = "графикToolStripMenuItem";
-            графикToolStripMenuItem.Size = new Size(175, 26);
-            графикToolStripMenuItem.Text = "График";
+            menuChart_KDS.Name = "menuChart_KDS";
+            menuChart_KDS.Size = new Size(175, 26);
+            menuChart_KDS.Text = "График";
+            menuChart_KDS.Click += buttonChart_KDS_Click;
             // 
-            // справкаToolStripMenuItem
+            // menuHelp_KDS
             // 
-            справкаToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { руководствоПользователяToolStripMenuItem, оПрограммеToolStripMenuItem });
-            справкаToolStripMenuItem.Name = "справкаToolStripMenuItem";
-            справкаToolStripMenuItem.Size = new Size(81, 24);
-            справкаToolStripMenuItem.Text = "Справка";
+            menuHelp_KDS.DropDownItems.AddRange(new ToolStripItem[] { menuManual_KDS });
+            menuHelp_KDS.Name = "menuHelp_KDS";
+            menuHelp_KDS.Size = new Size(81, 24);
+            menuHelp_KDS.Text = "Справка";
             // 
-            // руководствоПользователяToolStripMenuItem
+            // menuManual_KDS
             // 
-            руководствоПользователяToolStripMenuItem.Name = "руководствоПользователяToolStripMenuItem";
-            руководствоПользователяToolStripMenuItem.Size = new Size(278, 26);
-            руководствоПользователяToolStripMenuItem.Text = "Руководство пользователя";
-            // 
-            // оПрограммеToolStripMenuItem
-            // 
-            оПрограммеToolStripMenuItem.Name = "оПрограммеToolStripMenuItem";
-            оПрограммеToolStripMenuItem.Size = new Size(278, 26);
-            оПрограммеToolStripMenuItem.Text = "О программе";
+            menuManual_KDS.Name = "menuManual_KDS";
+            menuManual_KDS.Size = new Size(278, 26);
+            menuManual_KDS.Text = "Руководство пользователя";
+            menuManual_KDS.Click += buttonHelp_KDS_Click;
             // 
             // buttonOpen_KDS
             // 
@@ -243,6 +245,7 @@
             buttonHelp_KDS.TabIndex = 5;
             toolTipHelp_KDS.SetToolTip(buttonHelp_KDS, "Руководство пользователя");
             buttonHelp_KDS.UseVisualStyleBackColor = true;
+            buttonHelp_KDS.Click += buttonHelp_KDS_Click;
             // 
             // buttonChart_KDS
             // 
@@ -255,6 +258,7 @@
             buttonChart_KDS.TabIndex = 4;
             toolTipChart_KDS.SetToolTip(buttonChart_KDS, "График цен книг");
             buttonChart_KDS.UseVisualStyleBackColor = true;
+            buttonChart_KDS.Click += buttonChart_KDS_Click;
             // 
             // buttonStat_KDS
             // 
@@ -266,6 +270,7 @@
             buttonStat_KDS.TabIndex = 3;
             toolTipStat_KDS.SetToolTip(buttonStat_KDS, "Статистика по ценам и экземплярам");
             buttonStat_KDS.UseVisualStyleBackColor = true;
+            buttonStat_KDS.Click += buttonStat_KDS_Click;
             // 
             // buttonSearch_KDS
             // 
@@ -325,6 +330,7 @@
             buttonDelete_KDS.TabIndex = 13;
             buttonDelete_KDS.Text = "Удалить";
             buttonDelete_KDS.UseVisualStyleBackColor = true;
+            buttonDelete_KDS.Click += buttonDelete_KDS_Click;
             // 
             // buttonEdit_KDS
             // 
@@ -334,6 +340,7 @@
             buttonEdit_KDS.TabIndex = 12;
             buttonEdit_KDS.Text = "Изменить";
             buttonEdit_KDS.UseVisualStyleBackColor = true;
+            buttonEdit_KDS.Click += buttonEdit_KDS_Click;
             // 
             // buttonAdd_KDS
             // 
@@ -343,6 +350,7 @@
             buttonAdd_KDS.TabIndex = 11;
             buttonAdd_KDS.Text = "Добавить";
             buttonAdd_KDS.UseVisualStyleBackColor = true;
+            buttonAdd_KDS.Click += buttonAdd_KDS_Click;
             // 
             // buttonReset_KDS
             // 
@@ -445,6 +453,7 @@
             buttonSearch2_KDS.TabIndex = 2;
             buttonSearch2_KDS.Text = "Найти";
             buttonSearch2_KDS.UseVisualStyleBackColor = false;
+            buttonSearch2_KDS.Click += buttonSearch_KDS_Click;
             // 
             // textBoxSearch_KDS
             // 
@@ -553,8 +562,13 @@
             chartBooks_KDS.Legends.Add(legend1);
             chartBooks_KDS.Location = new Point(0, 0);
             chartBooks_KDS.Name = "chartBooks_KDS";
+            chartBooks_KDS.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.Bright;
+            series1.BorderWidth = 4;
             series1.ChartArea = "ChartArea1";
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
             series1.Legend = "Legend1";
+            series1.MarkerSize = 8;
+            series1.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Circle;
             series1.Name = "Количество книг";
             chartBooks_KDS.Series.Add(series1);
             chartBooks_KDS.Size = new Size(525, 193);
@@ -669,19 +683,18 @@
         #endregion
 
         private MenuStrip menuStripItem_KDS;
-        private ToolStripMenuItem файлToolStripMenuItem;
-        private ToolStripMenuItem открытьToolStripMenuItem;
-        private ToolStripMenuItem сохранитьКакToolStripMenuItem;
+        private ToolStripMenuItem menuFile_KDS;
+        private ToolStripMenuItem menuOpen_KDS;
+        private ToolStripMenuItem menuSaveAs_KDS;
         private ToolStripMenuItem выходToolStripMenuItem;
-        private ToolStripMenuItem данныеToolStripMenuItem;
-        private ToolStripMenuItem строкаToolStripMenuItem;
-        private ToolStripMenuItem сортировкаToolStripMenuItem;
-        private ToolStripMenuItem фильтрToolStripMenuItem;
-        private ToolStripMenuItem статистикаToolStripMenuItem;
-        private ToolStripMenuItem графикToolStripMenuItem;
-        private ToolStripMenuItem справкаToolStripMenuItem;
-        private ToolStripMenuItem руководствоПользователяToolStripMenuItem;
-        private ToolStripMenuItem оПрограммеToolStripMenuItem;
+        private ToolStripMenuItem menuData_KDS;
+        private ToolStripMenuItem menuSearch_KDS;
+        private ToolStripMenuItem menuSort_KDS;
+        private ToolStripMenuItem menuFilter_KDS;
+        private ToolStripMenuItem menuStat_KDS;
+        private ToolStripMenuItem menuChart_KDS;
+        private ToolStripMenuItem menuHelp_KDS;
+        private ToolStripMenuItem menuManual_KDS;
         private ToolStripSeparator toolStripSeparator1;
         private ToolTip toolTipOpen_KDS;
         private Panel panelTools_KDS;

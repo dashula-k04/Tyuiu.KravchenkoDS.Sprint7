@@ -22,12 +22,13 @@ namespace Tyuiu.KravchenkoDS.Sprint7.Project.V4
         }
         private void ShowBooks_KDS(List<Book> books)
         {
+            currentBooks_KDS = books;
             dataGridViewBooks_KDS.Rows.Clear();
             foreach (Book b in books)
             {
                 dataGridViewBooks_KDS.Rows.Add(b.Author, b.Title, b.Year, b.Price,
                 b.IsNew, b.Copies);
-
+                dataGridViewBooks_KDS.Rows[dataGridViewBooks_KDS.Rows.Count - 1].Tag = b;
             }
             UpdateStat_KDS(books);
         }
@@ -166,6 +167,104 @@ namespace Tyuiu.KravchenkoDS.Sprint7.Project.V4
             comboBoxSort_KDS.SelectedIndex = 0;
 
             ShowBooks_KDS(allBooks_KDS);
+        }
+
+        private void buttonAdd_KDS_Click(object sender, EventArgs e)
+        {
+            FormBook_KDS form = new FormBook_KDS();
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                allBooks_KDS.Add(form.BookData_KDS);
+                ShowBooks_KDS(allBooks_KDS);
+            }
+        }
+
+        private void buttonEdit_KDS_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewBooks_KDS.CurrentRow == null)
+            {
+                MessageBox.Show("Выберите книгу в таблице.", "Изменение",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            Book selected = (Book)dataGridViewBooks_KDS.CurrentRow.Tag;
+            FormBook_KDS form = new FormBook_KDS();
+            form.LoadBook_KDS(selected);
+
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                int index = allBooks_KDS.IndexOf(selected);
+                allBooks_KDS[index] = form.BookData_KDS;
+                ShowBooks_KDS(allBooks_KDS);
+            }
+        }
+
+        private void buttonDelete_KDS_Click(object sender, EventArgs e)
+        {
+            if (dataGridViewBooks_KDS.CurrentRow == null)
+            {
+                MessageBox.Show("Выберите книгу в таблице.", "Удаление",
+                                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            Book selected = (Book)dataGridViewBooks_KDS.CurrentRow.Tag;
+            if (MessageBox.Show("Удалить выбранную книгу?", "Удаление",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                allBooks_KDS.Remove(selected);
+                ShowBooks_KDS(allBooks_KDS);
+            }
+        }
+
+        private void buttonChart_KDS_Click(object sender, EventArgs e)
+        {
+            chartBooks_KDS.Series[0].Points.Clear();
+
+            DataService service = new DataService();
+            List<Book> sorted = service.SortByYear(currentBooks_KDS);
+
+            List<int> years = new List<int>();
+            List<int> counts = new List<int>();
+
+            foreach (Book b in sorted)
+            {
+                int index = years.IndexOf(b.Year);
+                if (index == -1)
+                {
+                    years.Add(b.Year);
+                    counts.Add(1);
+                }
+                else
+                {
+                    counts[index] = counts[index] + 1;
+                }
+            }
+
+            for (int i = 0; i < years.Count; i++)
+            {
+                chartBooks_KDS.Series[0].Points.AddXY(years[i], counts[i]);
+            }
+        }
+
+        private void buttonStat_KDS_Click(object sender, EventArgs e)
+        {
+            UpdateStat_KDS(currentBooks_KDS);
+        }
+
+        private void menuExit_KDS_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void menuSort_KDS_Click(object sender, EventArgs e)
+        {
+            comboBoxSort_KDS.Focus();
+        }
+
+        private void buttonHelp_KDS_Click(object sender, EventArgs e)
+        {
+            FormAbout formAbout = new FormAbout();
+            formAbout.ShowDialog();
         }
     }
 
